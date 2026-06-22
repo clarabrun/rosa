@@ -1,0 +1,48 @@
+/* Reset básico para remover margens e preenchimentos padrão do navegador */
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #1c8d65;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Container principal que posiciona os títulos de forma relativa */
+.main {
+    position: relative;
+    width: 800px;
+}
+
+/* Estilo base para ambos os títulos H1 */
+h1 {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    text-align: center;
+    font-size: 220px;
+    text-transform: uppercase;
+}
+
+/* Estilo específico para o SEGUNDO H1 (a camada superior) */
+h1:nth-child(2) {
+    color: white;
+    transition: 0.5s;
+    clip-path: polygon(0 0, 100% 0, 100% 0, 0 100%);
+    background-color: #1c8d65;
+}
+
+/* Efeito HOVER no SEGUNDO H1 - revela o texto */
+h1:nth-child(2):hover {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+}
+
+/* Efeito HOVER no PRIMEIRO H1 (camada inferior) que afeta o SEGUNDO H1 */
+h1:nth-child(1):hover ~ h1 {
+    clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+}
